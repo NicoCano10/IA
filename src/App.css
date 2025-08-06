@@ -1,0 +1,388 @@
+:root {
+    --primary-color: #0d1b2a;
+    --secondary-color: #1b263b;
+    --tertiary-color: #415a77;
+    --accent-color: #778da9;
+    --text-color: #e0e1dd;
+    --highlight-color: #00a896;
+    --error-color: #ef476f;
+    --font-family: 'Roboto', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    font-family: var(--font-family);
+    background-color: var(--primary-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+#root {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+    width: 100%;
+}
+
+header {
+    text-align: center;
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--tertiary-color);
+    margin-bottom: 2rem;
+}
+
+h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: var(--accent-color);
+}
+
+.search-card, .team-details-card {
+    background-color: var(--secondary-color);
+    border-radius: 12px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--tertiary-color);
+}
+
+form {
+    display: flex;
+    gap: 1rem;
+}
+
+input[type="text"] {
+    flex-grow: 1;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--tertiary-color);
+    border-radius: 8px;
+    background-color: var(--primary-color);
+    color: var(--text-color);
+    font-size: 1rem;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: var(--highlight-color);
+    box-shadow: 0 0 0 3px rgba(0, 168, 150, 0.3);
+}
+
+input[type="text"]:disabled {
+    opacity: 0.5;
+}
+
+button {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--highlight-color);
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+button:hover:not(:disabled) {
+    background-color: #00c4b3;
+    transform: translateY(-2px);
+}
+
+button:disabled {
+    background-color: var(--tertiary-color);
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.spinner-container {
+    display: flex;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.spinner {
+    border: 4px solid var(--tertiary-color);
+    border-top: 4px solid var(--highlight-color);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+}
+
+.info-content .spinner {
+    margin: 2rem auto;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.error-text {
+    color: var(--error-color);
+    text-align: center;
+    background-color: rgba(239, 71, 111, 0.1);
+    padding: 1rem;
+    border-radius: 8px;
+    border: 1px solid var(--error-color);
+}
+
+.team-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.team-badge {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    background-color: #fff;
+    border-radius: 50%;
+    padding: 5px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.team-info {
+    padding-bottom: 1rem;
+}
+
+.team-info h2 {
+    font-size: 2rem;
+    margin-bottom: 0.25rem;
+}
+
+.team-info p {
+    color: var(--accent-color);
+    font-size: 0.9rem;
+}
+.team-info p strong {
+    color: var(--text-color);
+}
+
+.info-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    border-bottom: 1px solid var(--tertiary-color);
+    padding-bottom: 1rem;
+}
+
+.info-tabs button {
+    background-color: transparent;
+    border: 1px solid var(--tertiary-color);
+    color: var(--accent-color);
+    padding: 0.5rem 1rem;
+}
+
+.info-tabs button:hover:not(:disabled) {
+    background-color: var(--tertiary-color);
+    color: var(--text-color);
+    transform: none;
+}
+
+.info-tabs button.active {
+    background-color: var(--highlight-color);
+    color: #fff;
+    border-color: var(--highlight-color);
+}
+
+.info-content {
+    padding: 1.5rem 1rem;
+    background-color: var(--primary-color);
+    border-radius: 8px;
+    min-height: 150px;
+    overflow-x: auto;
+}
+
+.info-text {
+    font-size: 1rem;
+    text-align: center;
+}
+
+.match-card {
+    text-align: center;
+}
+
+.match-card h3 {
+    color: var(--highlight-color);
+    margin-bottom: 0.5rem;
+}
+.match-title { font-size: 1.2rem; font-weight: bold; }
+.match-date { font-size: 1rem; }
+.match-time { font-size: 1.1rem; color: var(--accent-color); margin-bottom: 0.5rem; }
+.match-venue { font-style: italic; }
+.match-thumb { max-width: 100%; height: auto; border-radius: 8px; margin-top: 1rem; }
+
+.probability-display { text-align: center; }
+.probability-display h3 { margin-bottom: 1rem; color: var(--highlight-color); }
+.probability-circle {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 5px solid var(--highlight-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+}
+.probability-circle span { font-size: 2rem; font-weight: bold; }
+.probability-display p { font-size: 0.9rem; color: var(--accent-color); max-width: 300px; margin: 0 auto; }
+
+.odds-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+.odds-container h3 { text-align: center; color: var(--highlight-color); }
+.odds-match {
+    background-color: var(--secondary-color);
+    padding: 1.5rem;
+    border-radius: 8px;
+    border: 1px solid var(--tertiary-color);
+}
+.odds-match-title { font-weight: bold; }
+.odds-match-time { font-size: 0.8rem; color: var(--accent-color); margin-bottom: 1rem; }
+
+.bookmaker-odds {
+    margin-top: 1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--tertiary-color);
+}
+.bookmaker-odds:first-of-type {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+}
+.bookmaker-title {
+    text-align: left;
+    color: var(--accent-color);
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.odds-values { display: flex; justify-content: space-around; text-align: center; }
+.odd span { font-size: 0.9rem; color: var(--accent-color); }
+.odd strong { display: block; font-size: 1.1rem; }
+.odds-disclaimer { font-size: 0.75rem; text-align: center; color: var(--accent-color); margin-top: 1rem; }
+
+.standings-container h3 {
+    text-align: center;
+    color: var(--highlight-color);
+    margin-bottom: 1rem;
+}
+.standings-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+.standings-table th, .standings-table td {
+    padding: 0.75rem 0.5rem;
+    text-align: center;
+    border-bottom: 1px solid var(--tertiary-color);
+}
+.standings-table th:nth-child(2), .standings-table td:nth-child(2) {
+    text-align: left;
+    min-width: 150px;
+}
+.standings-table th {
+    font-weight: 500;
+    color: var(--accent-color);
+}
+.standings-table td:nth-child(2) {
+    font-weight: 500;
+}
+.standings-table tbody tr:last-child td {
+    border-bottom: none;
+}
+.standings-table .current-team {
+    background-color: rgba(0, 168, 150, 0.1);
+}
+.standings-table .current-team td:first-child {
+    border-left: 3px solid var(--highlight-color);
+}
+.standings-table .current-team td {
+    font-weight: bold;
+}
+
+.jersey-info-container {
+    text-align: center;
+}
+.jersey-info-container h3 {
+    color: var(--highlight-color);
+    margin-bottom: 1rem;
+}
+.jersey-price-text {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+    white-space: pre-wrap;
+}
+.sources-container {
+    margin-top: 1.5rem;
+    text-align: left;
+    border-top: 1px solid var(--tertiary-color);
+    padding-top: 1rem;
+}
+.sources-container h4 {
+    color: var(--accent-color);
+    margin-bottom: 0.5rem;
+}
+.sources-container ul {
+    list-style-type: none;
+    padding: 0;
+}
+.sources-container li a {
+    color: var(--highlight-color);
+    text-decoration: none;
+    display: block;
+    padding: 0.25rem 0;
+    transition: color 0.2s ease;
+    word-break: break-all;
+}
+.sources-container li a:hover {
+    color: #00c4b3;
+}
+
+
+footer {
+    text-align: center;
+    padding: 2rem 0;
+    margin-top: auto;
+    color: var(--accent-color);
+    font-size: 0.9rem;
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 1rem;
+    }
+    h1 { font-size: 2rem; }
+    form { flex-direction: column; }
+    .team-header { flex-direction: column; text-align: center; }
+    .info-tabs { justify-content: center; }
+    .info-tabs button {
+        flex-grow: 1;
+        margin-bottom: 0.5rem;
+    }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Match Mate",
+  "description": "Match Mate es una aplicación web que utiliza la IA de Gemini para proporcionar información sobre equipos de fútbol. Busca un equipo y obtén su información, próximo partido, rumores de fichajes y más, todo presentado en una interfaz moderna y atractiva.",
+  "requestFramePermissions": [],
+  "prompt": ""
+}
